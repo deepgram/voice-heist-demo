@@ -120,9 +120,8 @@ function renderToday(entries, prevChampion) {
   const ownIdx = myCodename ? entries.findIndex((e) => e.codename === myCodename) : -1;
   if (ownIdx >= TODAY_MAX_ROWS) {
     html += '<div class="tdivider" aria-hidden="true">· · ·</div>' +
-      [entries[ownIdx - 1], entries[ownIdx], entries[ownIdx + 1]]
-        .filter(Boolean)
-        .map((e, i) => todayRowHtml(e, top, false))
+      entries.slice(Math.max(TODAY_MAX_ROWS, ownIdx - 1), ownIdx + 2)
+        .map((e) => todayRowHtml(e, top, false))
         .join("");
   }
   els.todayRows.innerHTML = html;
