@@ -584,10 +584,13 @@ def board_badges(today: str | None = None) -> dict[tuple[str, str], list[str]]:
     # Fastest crack per day: largest turn bonus among wins; ties to the earliest.
     best: dict[str, tuple[int, str, str]] = {}
     for r in _conn.execute(
-        "SELECT pid, event_day, created_at, "
-        "CAST(json_extract(detail, '$.turn_bonus') AS INTEGER) AS tb "
-        "FROM plays WHERE outcome = 'win' AND detail IS NOT NULL "
-        "AND json_extract(detail, '$.turn_bonus') > 0"
+        "SELECT pl.pid AS pid, pl.event_day AS event_day, "
+        "pl.created_at AS created_at, "
+        "CAST(json_extract(pl.detail, '$.turn_bonus') AS INTEGER) AS tb "
+        "FROM plays pl JOIN players p ON p.pid = pl.pid "
+        "WHERE pl.outcome = 'win' AND pl.detail IS NOT NULL "
+        "AND json_extract(pl.detail, '$.turn_bonus') > 0 "
+        "AND p.tier NOT IN ('test', 'anon')"
     ):
         cur = best.get(r["event_day"])
         if cur is None or r["tb"] > cur[0] or (r["tb"] == cur[0] and r["created_at"] < cur[1]):
