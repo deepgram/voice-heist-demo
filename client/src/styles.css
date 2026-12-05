@@ -1954,9 +1954,10 @@ body {
   gap: 7px;
 }
 .dg-wordmark {
-  height: 15px;
+  height: 32px;
   width: auto;
   vertical-align: middle;
+  color: #FFFFFF;
 }
 
 /* ---- connection chip: thinking state (masks reply latency) ------------------ */
